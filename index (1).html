@@ -1,0 +1,832 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <meta name="theme-color" content="#FFE5E5">
+    <title>My Forever Valentine ❤️</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <style>
+        /* ===== RESET & BASE ===== */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :root {
+            /* Luxury Color Palette */
+            --rose-blush: #FFE5E5;
+            --soft-pink: #FFB6C1;
+            --warm-rose: #FF8FA3;
+            --deep-rose: #FF6B8A;
+            --romantic-red: #E63946;
+            --ivory: #FFF9F0;
+            --gold-accent: #D4AF37;
+            --soft-shadow: rgba(255, 107, 138, 0.15);
+            --glow-color: rgba(255, 107, 138, 0.4);
+            
+            /* Typography */
+            --font-primary: 'Georgia', 'Playfair Display', serif;
+            --font-secondary: -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            
+            /* Spacing */
+            --space-xs: 0.5rem;
+            --space-sm: 1rem;
+            --space-md: 1.5rem;
+            --space-lg: 2rem;
+            --space-xl: 3rem;
+        }
+
+        body {
+            font-family: var(--font-secondary);
+            background: linear-gradient(135deg, var(--rose-blush) 0%, var(--ivory) 50%, #FFF0F5 100%);
+            min-height: 100vh;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #4A2C2A;
+            line-height: 1.6;
+        }
+
+        /* ===== FLOATING PARTICLES BACKGROUND ===== */
+        .particles-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+            overflow: hidden;
+        }
+
+        .particle {
+            position: absolute;
+            opacity: 0;
+            pointer-events: none;
+            color: var(--warm-rose);
+            animation: floatParticle linear infinite;
+        }
+
+        @keyframes floatParticle {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg) scale(0.5);
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg) scale(1);
+            }
+        }
+
+        /* ===== MAIN CARD CONTAINER ===== */
+        .card-container {
+            position: relative;
+            z-index: 10;
+            width: 92%;
+            max-width: 420px;
+            min-height: 85vh;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            box-shadow: 
+                0 20px 60px var(--soft-shadow),
+                0 0 1px rgba(255, 255, 255, 0.8) inset;
+            padding: var(--space-xl) var(--space-lg);
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        /* ===== SOUND TOGGLE ===== */
+        .sound-toggle {
+            position: fixed;
+            top: 20px;
+            right: 20px;
+            z-index: 100;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.2rem;
+            color: var(--romantic-red);
+            box-shadow: 0 4px 15px var(--soft-shadow);
+            transition: all 0.3s ease;
+        }
+
+        .sound-toggle:active {
+            transform: scale(0.92);
+        }
+
+        .sound-toggle.muted {
+            opacity: 0.5;
+        }
+
+        /* ===== SCREEN STATES ===== */
+        .screen {
+            display: none;
+            width: 100%;
+            text-align: center;
+            opacity: 0;
+            animation: fadeInScreen 1s ease forwards;
+        }
+
+        .screen.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @keyframes fadeInScreen {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ===== TYPOGRAPHY STYLES ===== */
+        .greeting {
+            font-family: var(--font-primary);
+            font-size: 1.8rem;
+            color: var(--romantic-red);
+            margin-bottom: var(--space-md);
+            font-weight: 300;
+            letter-spacing: 0.5px;
+        }
+
+        .main-message {
+            font-family: var(--font-primary);
+            font-size: 1.5rem;
+            line-height: 1.8;
+            color: #3A1F1D;
+            margin: var(--space-lg) 0;
+            padding: 0 var(--space-sm);
+            position: relative;
+        }
+
+        .main-message.glowing {
+            animation: textGlow 2s ease-in-out infinite;
+        }
+
+        @keyframes textGlow {
+            0%, 100% {
+                text-shadow: 0 0 10px var(--glow-color);
+            }
+            50% {
+                text-shadow: 0 0 20px var(--glow-color), 0 0 30px var(--glow-color);
+            }
+        }
+
+        .love-line {
+            font-family: var(--font-primary);
+            font-size: 1.3rem;
+            line-height: 1.7;
+            color: #5A3A38;
+            margin: var(--space-md) 0;
+            padding: 0 var(--space-sm);
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .love-line.revealed {
+            animation: revealLine 1.2s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+        }
+
+        @keyframes revealLine {
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* ===== INTERACTIVE ELEMENTS ===== */
+        .interactive-heart {
+            font-size: 4rem;
+            color: var(--deep-rose);
+            cursor: pointer;
+            margin: var(--space-lg) 0;
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            display: inline-block;
+            position: relative;
+            animation: gentlePulse 3s ease-in-out infinite;
+        }
+
+        @keyframes gentlePulse {
+            0%, 100% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.05);
+            }
+        }
+
+        .interactive-heart:active {
+            transform: scale(0.9);
+        }
+
+        .interactive-heart.clicked {
+            animation: heartBurst 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        @keyframes heartBurst {
+            0% {
+                transform: scale(1);
+            }
+            50% {
+                transform: scale(1.4) rotate(10deg);
+                filter: drop-shadow(0 0 20px var(--glow-color));
+            }
+            100% {
+                transform: scale(1);
+                filter: drop-shadow(0 0 0px transparent);
+            }
+        }
+
+        .interactive-rose {
+            font-size: 3.5rem;
+            color: var(--romantic-red);
+            cursor: pointer;
+            margin: var(--space-md);
+            transition: all 0.4s ease;
+            display: inline-block;
+            filter: drop-shadow(0 4px 8px var(--soft-shadow));
+        }
+
+        .interactive-rose:active {
+            transform: scale(0.88) rotate(5deg);
+        }
+
+        .interactive-rose.blooming {
+            animation: roseBlooming 1.5s ease-in-out;
+        }
+
+        @keyframes roseBlooming {
+            0% {
+                transform: scale(1) rotate(0deg);
+                opacity: 1;
+            }
+            30% {
+                transform: scale(1.3) rotate(180deg);
+                opacity: 0.9;
+            }
+            60% {
+                transform: scale(0.95) rotate(360deg);
+                opacity: 1;
+            }
+            100% {
+                transform: scale(1) rotate(360deg);
+            }
+        }
+
+        /* ===== SPARKLE EFFECTS ===== */
+        .sparkle {
+            position: fixed;
+            pointer-events: none;
+            font-size: 1.5rem;
+            z-index: 1000;
+            animation: sparkleFloat 1.5s ease-out forwards;
+        }
+
+        @keyframes sparkleFloat {
+            0% {
+                opacity: 1;
+                transform: translateY(0) scale(0.5);
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) scale(1.2);
+            }
+        }
+
+        /* ===== INSTRUCTION TEXT ===== */
+        .instruction {
+            font-size: 0.95rem;
+            color: var(--warm-rose);
+            margin-top: var(--space-lg);
+            font-style: italic;
+            opacity: 0.8;
+            animation: subtlePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes subtlePulse {
+            0%, 100% {
+                opacity: 0.6;
+            }
+            50% {
+                opacity: 1;
+            }
+        }
+
+        /* ===== NAVIGATION BUTTONS ===== */
+        .nav-button {
+            background: linear-gradient(135deg, var(--deep-rose), var(--romantic-red));
+            color: white;
+            border: none;
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: 25px;
+            font-size: 1rem;
+            font-family: var(--font-secondary);
+            cursor: pointer;
+            margin-top: var(--space-xl);
+            box-shadow: 0 8px 20px var(--soft-shadow);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .nav-button:active {
+            transform: translateY(2px);
+            box-shadow: 0 4px 10px var(--soft-shadow);
+        }
+
+        .nav-button:hover {
+            box-shadow: 0 12px 30px var(--soft-shadow);
+        }
+
+        /* ===== FINAL SCREEN SPECIAL STYLING ===== */
+        .final-confession {
+            font-family: var(--font-primary);
+            font-size: 1.6rem;
+            line-height: 1.9;
+            color: var(--romantic-red);
+            font-weight: 400;
+            margin: var(--space-xl) 0;
+            padding: var(--space-lg);
+            background: linear-gradient(135deg, rgba(255, 107, 138, 0.08), rgba(255, 182, 193, 0.12));
+            border-radius: 20px;
+            border: 2px solid rgba(255, 107, 138, 0.2);
+            animation: finalGlow 3s ease-in-out infinite;
+        }
+
+        @keyframes finalGlow {
+            0%, 100% {
+                box-shadow: 0 0 15px var(--glow-color);
+            }
+            50% {
+                box-shadow: 0 0 30px var(--glow-color), 0 0 50px rgba(255, 107, 138, 0.2);
+            }
+        }
+
+        /* ===== LETTER BY LETTER ANIMATION ===== */
+        .letter {
+            display: inline-block;
+            opacity: 0;
+            animation: letterAppear 0.5s ease forwards;
+        }
+
+        .letter.space {
+            width: 0.3em;
+        }
+
+        @keyframes letterAppear {
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* ===== RESPONSIVE DESIGN ===== */
+        @media (max-width: 380px) {
+            .card-container {
+                padding: var(--space-lg) var(--space-md);
+            }
+            
+            .greeting {
+                font-size: 1.5rem;
+            }
+            
+            .main-message {
+                font-size: 1.3rem;
+            }
+            
+            .love-line {
+                font-size: 1.1rem;
+            }
+            
+            .interactive-heart {
+                font-size: 3.5rem;
+            }
+            
+            .interactive-rose {
+                font-size: 3rem;
+            }
+        }
+
+        @media (min-width: 768px) {
+            .card-container {
+                max-width: 500px;
+            }
+        }
+
+        /* ===== LOADING ANIMATION ===== */
+        .loading {
+            font-size: 3rem;
+            color: var(--deep-rose);
+            animation: heartbeat 1.5s ease-in-out infinite;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            25% {
+                transform: scale(1.1);
+            }
+            50% {
+                transform: scale(1);
+            }
+        }
+
+        /* ===== HIDDEN MESSAGE CONTAINER ===== */
+        .hidden-messages-container {
+            margin-top: var(--space-lg);
+            min-height: 100px;
+        }
+
+        /* ===== RESTART BUTTON ===== */
+        .restart-button {
+            background: linear-gradient(135deg, var(--gold-accent), #C19B2A);
+            color: white;
+            border: none;
+            padding: var(--space-sm) var(--space-md);
+            border-radius: 20px;
+            font-size: 0.9rem;
+            cursor: pointer;
+            margin-top: var(--space-md);
+            box-shadow: 0 6px 15px rgba(212, 175, 55, 0.3);
+            transition: all 0.3s ease;
+        }
+
+        .restart-button:active {
+            transform: scale(0.95);
+        }
+
+        /* ===== ACCESSIBILITY ===== */
+        .sr-only {
+            position: absolute;
+            width: 1px;
+            height: 1px;
+            padding: 0;
+            margin: -1px;
+            overflow: hidden;
+            clip: rect(0, 0, 0, 0);
+            white-space: nowrap;
+            border: 0;
+        }
+    </style>
+</head>
+<body>
+    <!-- Sound Toggle -->
+    <button class="sound-toggle" id="soundToggle" aria-label="Toggle sound">
+        <i class="fas fa-volume-up"></i>
+    </button>
+
+    <!-- Floating Particles Background -->
+    <div class="particles-container" id="particlesContainer"></div>
+
+    <!-- Main Card -->
+    <div class="card-container">
+        <!-- Screen 1: Opening -->
+        <div class="screen active" id="screen1">
+            <div class="loading">
+                <i class="fas fa-heart"></i>
+            </div>
+            <h1 class="greeting">Happy Valentine's Day, My Love</h1>
+            <p class="instruction">Tap the heart to begin our journey ❤️</p>
+            <div class="interactive-heart" id="startHeart">
+                <i class="fas fa-heart"></i>
+            </div>
+        </div>
+
+        <!-- Screen 2: Main Romantic Message -->
+        <div class="screen" id="screen2">
+            <p class="main-message glowing" id="mainMessage">
+                In every lifetime, in every world — I would still choose you as my forever.
+            </p>
+            <div class="interactive-heart" id="heart1">
+                <i class="fas fa-heart"></i>
+            </div>
+            <p class="instruction">Tap the heart to reveal more ✨</p>
+        </div>
+
+        <!-- Screen 3: First Hidden Message -->
+        <div class="screen" id="screen3">
+            <div class="interactive-rose" id="rose1">
+                <i class="fas fa-rose"></i>
+            </div>
+            <p class="love-line" id="loveLine1">
+                You are my calm, my fire, my always.
+            </p>
+            <div class="hidden-messages-container">
+                <div class="interactive-heart" id="heart2">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+            <p class="instruction">Keep tapping to unlock more love 💕</p>
+        </div>
+
+        <!-- Screen 4: Second Hidden Message -->
+        <div class="screen" id="screen4">
+            <div class="interactive-rose" id="rose2">
+                <i class="fas fa-rose"></i>
+            </div>
+            <p class="love-line" id="loveLine2">
+                Every heartbeat of mine whispers your name.
+            </p>
+            <div class="hidden-messages-container">
+                <div class="interactive-heart" id="heart3">
+                    <i class="fas fa-heart"></i>
+                </div>
+            </div>
+            <p class="instruction">One more surprise awaits 🌹</p>
+        </div>
+
+        <!-- Screen 5: Third Hidden Message -->
+        <div class="screen" id="screen5">
+            <div class="interactive-rose" id="rose3">
+                <i class="fas fa-rose"></i>
+            </div>
+            <p class="love-line" id="loveLine3">
+                With you, love feels like home.
+            </p>
+            <div class="hidden-messages-container">
+                <button class="nav-button" id="finalButton">
+                    See My Heart's Truth <i class="fas fa-arrow-right"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Screen 6: Final Confession -->
+        <div class="screen" id="screen6">
+            <div style="font-size: 4rem; margin-bottom: var(--space-lg);">
+                <i class="fas fa-infinity" style="color: var(--romantic-red);"></i>
+            </div>
+            <p class="final-confession" id="finalConfession">
+                You are not just my Valentine — you are my forever, my always, my everything.
+            </p>
+            <div style="font-size: 3rem; margin-top: var(--space-lg);">
+                <i class="fas fa-heart" style="color: var(--deep-rose); animation: heartbeat 1.5s ease-in-out infinite;"></i>
+            </div>
+            <button class="restart-button" id="restartButton">
+                <i class="fas fa-redo"></i> Experience Again
+            </button>
+        </div>
+    </div>
+
+    <script>
+        // ===== CONFIGURATION =====
+        const CONFIG = {
+            soundEnabled: true,
+            particleCount: 25,
+            sparkleIcons: ['✨', '💫', '⭐', '💖', '💕', '💗'],
+            chimeFrequency: 440
+        };
+
+        // ===== STATE MANAGEMENT =====
+        let currentScreen = 1;
+        let soundEnabled = CONFIG.soundEnabled;
+
+        // ===== AUDIO CONTEXT =====
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        let audioContext = null;
+
+        function initAudioContext() {
+            if (!audioContext) {
+                audioContext = new AudioContext();
+            }
+        }
+
+        // ===== SOUND FUNCTIONS =====
+        function playChime(frequency = CONFIG.chimeFrequency, duration = 200) {
+            if (!soundEnabled || !audioContext) return;
+            
+            try {
+                const oscillator = audioContext.createOscillator();
+                const gainNode = audioContext.createGain();
+                
+                oscillator.connect(gainNode);
+                gainNode.connect(audioContext.destination);
+                
+                oscillator.frequency.value = frequency;
+                oscillator.type = 'sine';
+                
+                gainNode.gain.setValueAtTime(0.1, audioContext.currentTime);
+                gainNode.gain.exponentialRampToValueAtTime(0.01, audioContext.currentTime + duration / 1000);
+                
+                oscillator.start(audioContext.currentTime);
+                oscillator.stop(audioContext.currentTime + duration / 1000);
+            } catch (e) {
+                console.log('Audio playback not available');
+            }
+        }
+
+        function playRomanticChime() {
+            if (!soundEnabled) return;
+            playChime(523.25, 150);
+            setTimeout(() => playChime(659.25, 150), 100);
+            setTimeout(() => playChime(783.99, 300), 200);
+        }
+
+        // ===== SOUND TOGGLE =====
+        const soundToggle = document.getElementById('soundToggle');
+        soundToggle.addEventListener('click', () => {
+            soundEnabled = !soundEnabled;
+            soundToggle.classList.toggle('muted');
+            soundToggle.innerHTML = soundEnabled 
+                ? '<i class="fas fa-volume-up"></i>' 
+                : '<i class="fas fa-volume-mute"></i>';
+            
+            if (soundEnabled) {
+                initAudioContext();
+                playChime();
+            }
+        });
+
+        // ===== PARTICLE SYSTEM =====
+        function createParticles() {
+            const container = document.getElementById('particlesContainer');
+            const particles = ['❤️', '💕', '💖', '💗', '🌹', '✨'];
+            
+            for (let i = 0; i < CONFIG.particleCount; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.innerHTML = particles[Math.floor(Math.random() * particles.length)];
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.fontSize = (Math.random() * 15 + 15) + 'px';
+                particle.style.animationDuration = (Math.random() * 10 + 15) + 's';
+                particle.style.animationDelay = Math.random() * 5 + 's';
+                container.appendChild(particle);
+            }
+        }
+
+        // ===== SPARKLE EFFECT =====
+        function createSparkle(x, y) {
+            const sparkle = document.createElement('div');
+            sparkle.className = 'sparkle';
+            sparkle.innerHTML = CONFIG.sparkleIcons[Math.floor(Math.random() * CONFIG.sparkleIcons.length)];
+            sparkle.style.left = x + 'px';
+            sparkle.style.top = y + 'px';
+            sparkle.style.color = `hsl(${Math.random() * 30 + 330}, 80%, 65%)`;
+            document.body.appendChild(sparkle);
+            
+            setTimeout(() => sparkle.remove(), 1500);
+        }
+
+        // ===== SCREEN TRANSITIONS =====
+        function showScreen(screenNumber) {
+            const screens = document.querySelectorAll('.screen');
+            screens.forEach(screen => {
+                screen.classList.remove('active');
+            });
+            
+            const targetScreen = document.getElementById(`screen${screenNumber}`);
+            if (targetScreen) {
+                targetScreen.classList.add('active');
+                currentScreen = screenNumber;
+                
+                const loveLine = targetScreen.querySelector('.love-line');
+                if (loveLine) {
+                    setTimeout(() => loveLine.classList.add('revealed'), 300);
+                }
+            }
+        }
+
+        // ===== LETTER BY LETTER ANIMATION (FIXED) =====
+        function animateTextLetterByLetter(element) {
+            const text = element.textContent;
+            element.textContent = '';
+            element.style.opacity = 1;
+            
+            text.split('').forEach((char, index) => {
+                const span = document.createElement('span');
+                span.className = 'letter';
+                
+                if (char === ' ') {
+                    span.innerHTML = '&nbsp;';
+                    span.classList.add('space');
+                } else {
+                    span.textContent = char;
+                }
+                
+                span.style.animationDelay = `${index * 0.05}s`;
+                element.appendChild(span);
+            });
+        }
+
+        // ===== INTERACTIVE HEART HANDLER =====
+        function setupHeartInteraction(heartId, nextScreen) {
+            const heart = document.getElementById(heartId);
+            if (!heart) return;
+            
+            heart.addEventListener('click', (e) => {
+                initAudioContext();
+                heart.classList.add('clicked');
+                playRomanticChime();
+                
+                const rect = heart.getBoundingClientRect();
+                for (let i = 0; i < 6; i++) {
+                    setTimeout(() => {
+                        createSparkle(
+                            rect.left + rect.width / 2 + (Math.random() - 0.5) * 100,
+                            rect.top + rect.height / 2 + (Math.random() - 0.5) * 100
+                        );
+                    }, i * 50);
+                }
+                
+                setTimeout(() => {
+                    heart.classList.remove('clicked');
+                    showScreen(nextScreen);
+                }, 800);
+            });
+        }
+
+        // ===== INTERACTIVE ROSE HANDLER =====
+        function setupRoseInteraction(roseId) {
+            const rose = document.getElementById(roseId);
+            if (!rose) return;
+            
+            rose.addEventListener('click', (e) => {
+                initAudioContext();
+                rose.classList.add('blooming');
+                playChime(659.25, 400);
+                
+                const rect = rose.getBoundingClientRect();
+                for (let i = 0; i < 8; i++) {
+                    setTimeout(() => {
+                        createSparkle(
+                            rect.left + rect.width / 2 + (Math.random() - 0.5) * 120,
+                            rect.top + rect.height / 2 + (Math.random() - 0.5) * 120
+                        );
+                    }, i * 40);
+                }
+                
+                setTimeout(() => rose.classList.remove('blooming'), 1500);
+            });
+        }
+
+        // ===== INITIALIZATION =====
+        function init() {
+            createParticles();
+            
+            setupHeartInteraction('startHeart', 2);
+            setupHeartInteraction('heart1', 3);
+            setupHeartInteraction('heart2', 4);
+            setupHeartInteraction('heart3', 5);
+            
+            setupRoseInteraction('rose1');
+            setupRoseInteraction('rose2');
+            setupRoseInteraction('rose3');
+            
+            const finalButton = document.getElementById('finalButton');
+            finalButton.addEventListener('click', () => {
+                initAudioContext();
+                playRomanticChime();
+                showScreen(6);
+                
+                const finalConfession = document.getElementById('finalConfession');
+                setTimeout(() => {
+                    animateTextLetterByLetter(finalConfession);
+                }, 500);
+            });
+            
+            const restartButton = document.getElementById('restartButton');
+            restartButton.addEventListener('click', () => {
+                initAudioContext();
+                playChime();
+                showScreen(1);
+            });
+            
+            setTimeout(() => {
+                const mainMessage = document.getElementById('mainMessage');
+                if (mainMessage) {
+                    animateTextLetterByLetter(mainMessage);
+                }
+            }, 100);
+        }
+
+        // ===== START APPLICATION =====
+        document.addEventListener('DOMContentLoaded', init);
+
+        document.body.addEventListener('click', () => {
+            initAudioContext();
+        }, { once: true });
+    </script>
+</body>
+</html>
